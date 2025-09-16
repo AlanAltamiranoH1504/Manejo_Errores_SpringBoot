@@ -1,5 +1,6 @@
 package altamirano.hernandez.springboot_errores_2025.controllers;
 
+import altamirano.hernandez.springboot_errores_2025.exceptions.AritmeticException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,5 +22,10 @@ public class AppController {
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage());
         }
+    }
+
+    @GetMapping("/aritmetic/exception")
+    public ResponseEntity<?> aritmeticException() {
+        throw new AritmeticException("Funcionando controlador de errores");
     }
 }
